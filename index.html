@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>"Мамандықтану" кафедрасының апталығы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-purple: #7000ff;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            color: #333;
+        }
+
+        header {
+            background: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--neon-blue);
+            box-shadow: 0 10px 30px rgba(0, 242, 255, 0.15);
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: 2rem;
+            color: #1a237e;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 10px 10px 20px #d1d9e6, -10px -10px 20px #ffffff;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-left: 6px solid var(--neon-purple);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(112, 0, 255, 0.2);
+        }
+
+        .teacher-name {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #2d3436;
+            margin: 10px 0;
+        }
+
+        .group-tag {
+            font-size: 0.85rem;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .topic {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #444;
+            margin: 15px 0;
+            min-height: 3rem;
+        }
+
+        .time-info {
+            font-size: 0.85rem;
+            color: #7000ff;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .btn-wa {
+            background: linear-gradient(45deg, #25d366, #128c7e);
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-wa:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>"Мамандықтану" кафедрасының апталығына шақырамыз!</h1>
+</header>
+
+<div class="container" id="grid"></div>
+
+<script>
+    const data = [
+        { name: "Турсинбаева К.С", group: "КМ-02", topic: "Туристерге қызмет көрсету процестері үшін қорытынды құжаттар түрлері", time: "02.03.26 | 16:55 (403 ауд)", phone: "77051274284" },
+        { name: "Бопазова А.Б", group: "КМ 03", topic: "Аккредиттеу рәсімі. Қайта аккредиттеу және инспекциялық тексеру", time: "03.03.26 | 09:25 (403 ауд)", phone: "77074342580" },
+        { name: "Абынагиева Ж.Г", group: "КМ-05", topic: "Поездарды қабылдау кезіндегі қауіпсіздікті қамтамасыз ету талаптары", time: "03.03.26 | 14:00 (Тәжірибелік)", phone: "77057002275" },
+        { name: "Нұрпейсова А.А", group: "КМ 01", topic: "Маневр локомотивтері", time: "04.03.26 | 09:40 (403 ауд)", phone: "77078845490" },
+        { name: "Бисенғали А.А", group: "КМ-04", topic: "Рукованы ауыстыру", time: "04.03.26 | 12:35 (406 ауд)", phone: "77071110690" },
+        { name: "Серікбай А.С", group: "БМ 02", topic: "Smart Design: ЖИ арқылы веб-беттің қолданушыға ыңғайлылығын арттыру (UL/UX)", time: "04.03.26 | 15:25 (408 ауд)", phone: "77472294731" },
+        { name: "Саринова К.Н.", group: "БМ 03", topic: "Основные и оборотные фонды предприятия теория", time: "05.03.26 | 11:10 (404 ауд)", phone: "77051799498" },
+        { name: "Қапан М.И.", group: "КМ-03", topic: "Бастапқы еңбекті қорғау", time: "05.03.26 | 12:35 (406 ауд)", phone: "77073026145" },
+        { name: "Тасқараева Б.Т", group: "КМ-01", topic: "Халықаралық көрмелер", time: "05.03.26 | 14:00 (401 ауд)", phone: "77470340849" },
+        { name: "Текебай К.", group: "КМ-03", topic: "Темір жол көлігін техникалық пайдалану қағидасы", time: "05.03.26 | 15:25 (405 ауд)", phone: "77477602124" },
+        { name: "Төреқұлов М.Е", group: "КМ 05", topic: "Стрелка бұрмаларының түрлері және ауымпалар", time: "06.03.25 | 11:10 (404 ауд)", phone: "77770508787" },
+        { name: "Жумкина М.С", group: "БМ 03", topic: "Кәсіпорынның маркетингтік және өндірістік қызметі", time: "10.03.26 | 09:25 (404 ауд)", phone: "77771076645" },
+        { name: "Тургунбекова А", group: "КМ 06", topic: "Жүктерді ашық жылжымалы құрамға орналастыру және бекіту", time: "10.03.26 | 13:10 (403 ауд)", phone: "77001181825" },
+        { name: "Мақсатова А.М", group: "КМ 01", topic: "Тежегіш дискілерінің беткі сапасына қойылатын талаптар", time: "10.03.26 | 14:20 (405 ауд)", phone: "77078882215" },
+        { name: "Тукенова М.С.", group: "КМ 01", topic: "Әрлеу материалдары және фурнитура", time: "11.03.26 | 09:40 (401 ауд)", phone: "77006700825" },
+        { name: "Оразбекова С.Н", group: "ПМ 02", topic: "Қазақстан  Республикасының қылмыстық құқығы", time: "03.03.26 | 11:10 (408 ауд)", phone: "77056724294" },
+        { name: "Мынбай З.О", group: "КМ 03", topic: "Өлшеу аспаптары және олардың жұмыс принципі", time: "11.03.26 | 15:25 (404 ауд)", phone: "77072810756" },
+        { name: "Садықбек Н.Ж", group: "КМ 04", topic: "Тасымалдау процесінде бақылау және мониторинг жүргізу", time: "12.03.26 | 09:40 (403 ауд)", phone: "77778928986" },
+        { name: "Артықбай Е.Е", group: "КМ 05", topic: "Электр пойыздардың тежеуіштерін басқару", time: "13.03.26 | 09:40 (402 ауд)", phone: "77087395080" },
+        { name: "Рымхан К.К.", group: "КМ 01", topic: "Вагондардың тіркемелеріне жүктерді орналастыру және бекіту ерекшеліктері", time: "13.03.26 | 14:00 (406 ауд)", phone: "77473369269" },
+        { name: "Қомар А.Н.", group: "КМ 03", topic: "Аккумуляторға және генератор жүйесіне қызмет көрсету", time: "13.03.26 | 16:55 (404 ауд)", phone: "77087159089" }
+    ];
+
+    const grid = document.getElementById('grid');
+    const msg = encodeURIComponent("Мен сіздің ашық сабағыңызға қатысамын! Сізге сәттілік тілеймін!");
+
+    data.forEach(item => {
+        grid.innerHTML += `
+            <div class="card">
+                <div>
+                    <span class="time-info"><i class="far fa-clock"></i> ${item.time}</span>
+                    <div class="teacher-name">${item.name}</div>
+                    <span class="group-tag">${item.group}</span>
+                    <p class="topic"><strong>Тақырыбы:</strong> ${item.topic}</p>
+                </div>
+                <a href="https://wa.me/${item.phone}?text=${msg}" class="btn-wa">
+                    <i class="fab fa-whatsapp"></i> Тіркелу
+                </a>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
